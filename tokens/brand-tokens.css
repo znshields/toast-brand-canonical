@@ -1,0 +1,681 @@
+/* Toast Portal — Embedded React App Styles
+   Prefix all classes with tp- to avoid conflicts with HubSpot CMS styles */
+
+/* =====================================================================
+   Toast Portal — Canonical Design Token Layer
+   Added: 2026-05-13 — Phase 2a brand-token bootstrap
+   Source: docs/brand/portal-modernization-proposal.md (Phase 1 revision)
+   Canonical brand reference: Toast_BrandStyleGuide.pdf
+     (Abigail Rappaport, May 2024)
+
+   These tokens declare the canonical brand foundation. Existing hardcoded
+   hex values elsewhere in this file are NOT migrated in this session;
+   per-screen migration is deferred to Phase 2b.
+   ===================================================================== */
+:root {
+  /* Brand */
+  --tp-color-brand-primary: #D35431;
+  --tp-color-brand-primary-hover: #B8623D;
+  --tp-color-brand-primary-active: #9A4F30;
+  --tp-color-brand-primary-soft: #FEF0E8;
+  --tp-color-brand-secondary: #76708E;
+  --tp-color-brand-secondary-hover: #63547C;
+  --tp-color-brand-tertiary: #C0BBE0;
+
+  /* Surfaces */
+  --tp-color-surface: #FFFFFF;
+  --tp-color-surface-raised: #FFFFFF;
+  --tp-color-surface-sunken: #F5F3EF;
+  --tp-color-surface-accent-soft: #E6E1E7;
+
+  /* Text */
+  --tp-color-text-primary: #231D1F;
+  --tp-color-text-secondary: #555555;
+  --tp-color-text-muted: #888888;
+  --tp-color-text-inverse: #FFFFFF;
+  --tp-color-text-link: #76708E;
+
+  /* Borders */
+  --tp-color-border: #E5E5E5;
+  --tp-color-border-strong: #C7C7C7;
+  --tp-color-border-brand: #63547C;
+
+  /* Status */
+  --tp-color-success: #246E2E;
+  --tp-color-success-soft: #E8F3EA;
+  --tp-color-warning: #B8722A;
+  --tp-color-warning-soft: #FBF1E4;
+  --tp-color-danger: #DC2626;
+  --tp-color-danger-soft: #FEF2F2;
+  --tp-color-info: #3D6EA6;
+  --tp-color-info-soft: #EEF3FA;
+
+  /* Typography — font families */
+  --tp-font-display: "Fraunces", Georgia, serif;
+  --tp-font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Typography — font sizes */
+  --tp-font-size-xs: 12px;
+  --tp-font-size-sm: 14px;
+  --tp-font-size-base: 16px;
+  --tp-font-size-lg: 18px;
+  --tp-font-size-xl: 22px;
+  --tp-font-size-2xl: 28px;
+  --tp-font-size-3xl: 40px;
+
+  /* Typography — font weights */
+  --tp-font-weight-normal: 400;
+  --tp-font-weight-medium: 500;
+  --tp-font-weight-semibold: 600;
+  --tp-font-weight-bold: 700;
+  --tp-font-weight-display: 300;
+
+  /* Typography — line heights */
+  --tp-line-height-tight: 1.15;
+  --tp-line-height-normal: 1.5;
+  --tp-line-height-relaxed: 1.7;
+}
+
+.tp-app {
+  font-family: var(--tp-font-body);
+  color: #382e3b;
+}
+
+/* Section Headers */
+.tp-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.tp-section-header h2 {
+  font-family: "Fraunces", serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Add Button */
+.tp-add-btn {
+  background: #d25431;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.tp-add-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Card Grid */
+.tp-location-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Location / Reel / Couple Cards */
+.tp-location-card {
+  background: #fff;
+  border: 1px solid #e6e1e7;
+  border-radius: 12px;
+  overflow: hidden;
+  width: calc(50% - 10px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s;
+}
+.tp-location-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.tp-location-card-image {
+  width: 100%;
+  overflow: hidden;
+}
+.tp-location-card-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.tp-iframe-box {
+  width: 100%;
+}
+
+.tp-location-card-content {
+  padding: 16px;
+}
+.tp-location-name {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.tp-location-card-content p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+.tp-location-instructions {
+  white-space: pre-wrap;
+}
+.tp-location-card-content a {
+  color: #d25431;
+  text-decoration: none;
+}
+.tp-location-card-content a:hover {
+  text-decoration: underline;
+}
+
+/* Card Action Buttons */
+.tp-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tp-edit-btn,
+.tp-delete-btn {
+  background: none;
+  border: 1px solid #e6e1e7;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: #76708e;
+  transition: background 0.2s, color 0.2s;
+}
+.tp-edit-btn:hover {
+  background: #f0f0f0;
+  color: #d25431;
+}
+.tp-delete-btn:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Empty State */
+.tp-empty-state {
+  padding: 40px;
+  text-align: center;
+  background: #f9f8fa;
+  border-radius: 12px;
+}
+.tp-empty-state p {
+  color: #76708e;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Modal */
+.tp-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+.tp-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.tp-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e6e1e7;
+}
+.tp-modal-header h3 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+.tp-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #76708e;
+  padding: 4px 8px;
+}
+.tp-modal-body {
+  padding: 24px;
+}
+
+/* Google Places autocomplete dropdown is appended to <body> at z-index 1000 by
+   default. Without this, it renders behind the modal overlay (z-index 10000) —
+   visible to keyboard nav but invisible/unclickable to the user. */
+.pac-container {
+  z-index: 10001 !important;
+}
+
+/* Forms */
+.tp-location-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tp-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.tp-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #253342;
+}
+.tp-field input,
+.tp-field textarea,
+.tp-field select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.tp-field input:focus,
+.tp-field textarea:focus {
+  outline: none;
+  border-color: #d25431;
+}
+.tp-field-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* Google Maps Search Input */
+.tp-map-search {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  width: calc(100% - 24px);
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+}
+
+/* Form Actions */
+.tp-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #e6e1e7;
+}
+.tp-form-actions button {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+.tp-primary-btn {
+  background: #d25431 !important;
+  color: #fff !important;
+  border-color: #d25431 !important;
+}
+.tp-primary-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Loading Skeleton */
+.tp-skeleton-line {
+  height: 14px;
+  background: linear-gradient(90deg, #e6e1e7 25%, #f0edf1 50%, #e6e1e7 75%);
+  background-size: 200% 100%;
+  animation: tp-shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+@keyframes tp-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Profile Image */
+.tp-profile-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.tp-profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .tp-location-card {
+    width: 100%;
+  }
+  .tp-field-row {
+    flex-direction: column;
+  }
+  .tp-section-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tp-section-header h2 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 991px) {
+  .tp-location-card {
+    width: calc(50% - 10px);
+  }
+}
+
+/* ============================================ */
+/* Timeline Component                          */
+/* ============================================ */
+
+.tp-timeline-wrapper {
+  padding: 20px 0;
+}
+
+.tp-timeline-btn-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.tp-timeline-btn-wrapper .tp-primary-btn {
+  background: #d97a4f;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.tp-timeline-btn-wrapper .tp-primary-btn:hover {
+  background: #b8623d;
+}
+
+.tp-timeline-btn-wrapper .tp-primary-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.tp-timeline-btn-wrapper .tp-save-btn {
+  background: #2c8a3a;
+}
+
+.tp-timeline-btn-wrapper .tp-save-btn:hover:not(:disabled) {
+  background: #246e2e;
+}
+
+.tp-product-table-container {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 15px;
+}
+
+.tp-timeline-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.tp-timeline-table thead th {
+  background: #f7f7f7;
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #382e3b;
+  border-bottom: 2px solid #ddd;
+}
+
+.tp-timeline-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.tp-timeline-table input[type="text"],
+.tp-timeline-table input[type="date"],
+.tp-timeline-table select,
+.tp-timeline-table textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.tp-timeline-table textarea {
+  resize: vertical;
+  min-height: 36px;
+}
+
+.tp-timeline-table .tp-error {
+  border-color: #d9534f !important;
+  background: #fff5f5;
+}
+
+.tp-vendor-select {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.tp-talent-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tp-talent-chip:hover {
+  background: #f5f5f5;
+}
+
+.tp-talent-chip.active {
+  background: #fef0e8;
+  color: #d97a4f;
+  font-weight: 500;
+}
+
+.tp-talent-chip input[type="checkbox"] {
+  margin: 0;
+  width: auto;
+}
+
+.tp-del-cell {
+  text-align: center;
+  width: 50px;
+}
+
+.tp-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.tp-icon-btn:hover {
+  background: #fee;
+}
+
+.tp-icon-btn img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.tp-blank-template td {
+  text-align: center;
+  padding: 60px 20px !important;
+  color: #888;
+  font-size: 15px;
+  background: #fafafa;
+}
+
+.tp-blank-template a {
+  color: #d97a4f;
+  text-decoration: underline;
+}
+
+/* ============================================ */
+/* Toast Team Component                        */
+/* ============================================ */
+
+.tp-toast-team-section {
+  padding: 20px 0;
+}
+
+.tp-team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.tp-team-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: calc(25% - 15px);
+  min-width: 240px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tp-team-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.tp-team-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tp-team-card-content {
+  padding: 16px;
+}
+
+.tp-team-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #382e3b;
+}
+
+.tp-team-card-content p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.tp-team-card-content p strong {
+  color: #382e3b;
+  font-weight: 600;
+}
+
+.tp-team-card-content a {
+  color: #d97a4f;
+  text-decoration: none;
+}
+
+.tp-team-card-content a:hover {
+  text-decoration: underline;
+}
+
+/* Skeletons for loading state */
+.tp-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 0%, #e8e8e8 50%, #f0f0f0 100%);
+  background-size: 200% 100%;
+  animation: tp-skeleton-shimmer 1.5s infinite;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.tp-skeleton-title {
+  height: 22px;
+  width: 70%;
+}
+
+.tp-skeleton-line {
+  height: 14px;
+  width: 100%;
+}
+
+@keyframes tp-skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .tp-team-card {
+    width: calc(33.33% - 14px);
+  }
+}
+
+@media (max-width: 900px) {
+  .tp-team-card {
+    width: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tp-team-card {
+    width: 100%;
+  }
+  .tp-timeline-btn-wrapper {
+    flex-direction: column;
+  }
+  .tp-timeline-btn-wrapper .tp-primary-btn {
+    width: 100%;
+  }
+}
