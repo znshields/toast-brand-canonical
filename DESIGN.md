@@ -4,7 +4,7 @@
 
 **Source authority:** the 2024 Toast Brand Style Guide authored by Abigail Rappaport (`Toast_BrandStyleGuide.pdf`, created 2024-05-14). Values transcribed verbatim from that guide are marked **canonical**. Values observed only on the live marketing site or portal are marked **observed (live drift)** and noted as reconciliation targets, not as values to inherit.
 
-**Last updated:** 2026-05-14.
+**Last updated:** 2026-11-21 (§4.3 Stacking).
 
 ---
 
@@ -177,6 +177,12 @@ Recommended scale:
 ```
 
 **Status:** not in the brand guide. Recommended, operator-flagged as a canonicalization gap.
+
+### 4.3 Stacking (Zach 2026-11-21)
+
+Cards, notes and button rows that sit on top of each other always have 24px (`--space-5`) between them. Set it as a `gap` on their container (`display:flex; flex-direction:column; gap:24px`), never as each element's own margin, so nothing can end up touching when an element is shown, hidden or reordered. A button row never touches a card. Inside a card, rows use 12-16px (`--space-3` to `--space-4`).
+
+Why: the scale above had sizes but no rule for stacking, so each new page picked its own gap or none, and boxes and buttons kept rendering edge to edge.
 
 ---
 
