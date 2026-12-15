@@ -1,0 +1,109 @@
+/* Toast Weddings brand tokens: the clean token file (DESIGN.md §8; Zach 2026-12-14, decision 4).
+   Variables only, no component rules. Spec and roles: DESIGN.md. The --tp-* names and values below the
+   first marker are identical to the :root block of tokens/brand-tokens.css (checked by scripts/check-tokens.mjs). */
+:root {
+  /* Brand */
+  --tp-color-brand-primary: #D35431;
+  --tp-color-brand-primary-hover: #B8623D;
+  --tp-color-brand-primary-active: #9A4F30;
+  --tp-color-brand-primary-soft: #FEF0E8;
+  --tp-color-brand-secondary: #76708E;
+  --tp-color-brand-secondary-hover: #63547C;
+  --tp-color-brand-tertiary: #C0BBE0;
+
+  /* Surfaces */
+  --tp-color-surface: #FFFFFF;
+  --tp-color-surface-raised: #FFFFFF;
+  --tp-color-surface-sunken: #F5F3EF;
+  --tp-color-surface-accent-soft: #E6E1E7;
+
+  /* Text */
+  --tp-color-text-primary: #231D1F;
+  --tp-color-text-secondary: #555555;
+  --tp-color-text-muted: #888888;
+  --tp-color-text-inverse: #FFFFFF;
+  --tp-color-text-link: #76708E;
+
+  /* Borders */
+  --tp-color-border: #E5E5E5;
+  --tp-color-border-strong: #C7C7C7;
+  --tp-color-border-brand: #63547C;
+
+  /* Status */
+  --tp-color-success: #246E2E;
+  --tp-color-success-soft: #E8F3EA;
+  --tp-color-warning: #B8722A;
+  --tp-color-warning-soft: #FBF1E4;
+  --tp-color-danger: #DC2626;
+  --tp-color-danger-soft: #FEF2F2;
+  --tp-color-info: #3D6EA6;
+  --tp-color-info-soft: #EEF3FA;
+
+  /* Typography — font families */
+  --tp-font-display: "Fraunces", Georgia, serif;
+  --tp-font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Typography — font sizes */
+  --tp-font-size-xs: 12px;
+  --tp-font-size-sm: 14px;
+  --tp-font-size-base: 16px;
+  --tp-font-size-lg: 18px;
+  --tp-font-size-xl: 22px;
+  --tp-font-size-2xl: 28px;
+  --tp-font-size-3xl: 40px;
+
+  /* Typography — font weights */
+  --tp-font-weight-normal: 400;
+  --tp-font-weight-medium: 500;
+  --tp-font-weight-semibold: 600;
+  --tp-font-weight-bold: 700;
+  --tp-font-weight-display: 300;
+
+  /* Typography — line heights */
+  --tp-line-height-tight: 1.15;
+  --tp-line-height-normal: 1.5;
+  --tp-line-height-relaxed: 1.7;
+}
+
+/* Added 2026-12-14 (Zach decisions 1, 5, 6c). Not in brand-tokens.css. */
+:root {
+  /* Shadows, DESIGN.md §4.2 (canonical) */
+  --tp-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --tp-shadow-md: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --tp-shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.1);
+  /* Overlay, DESIGN.md §2.8 */
+  --tp-color-overlay: rgba(35, 29, 31, 0.5);
+  /* Chart categorical set, DESIGN.md §2.7, in order */
+  --tp-chart-1: #76708E;
+  --tp-chart-2: #231D1F;
+  --tp-chart-3: #C0BBE0;
+  --tp-chart-4: #63547C;
+  --tp-chart-5: #E6E1E7;
+  --tp-chart-5-outline: #C7C7C7;
+}
+
+/* Dark theme, DESIGN.md §2.6. Apply under the surface's own dark selector; this block only names the values. */
+:root {
+  --tp-dark-bg: #1B1618;
+  --tp-dark-surface: #231D1F;
+  --tp-dark-raised: #2C2528;
+  --tp-dark-text: #F5F3EF;
+  --tp-dark-text-secondary: #DDD7DA;
+  --tp-dark-text-muted: #B4ACB2;
+  --tp-dark-border: #3D3538;
+  --tp-dark-border-strong: #524950;
+  --tp-dark-accent: #ABA4C4;
+  --tp-dark-accent-strong: #C9C3DC;
+  --tp-dark-accent-soft: #3A3342;
+  --tp-dark-cta-hover: #E0683F;
+  --tp-dark-danger: #F38B85;
+  --tp-dark-warning: #E3A866;
+  --tp-dark-success: #7CC48A;
+  --tp-dark-info: #8FB0DA;
+  --tp-dark-danger-text: #C0362C;
+  --tp-dark-success-text: #4B7A52;
+  --tp-dark-warning-text: #B07817;
+  --tp-dark-chart-2: #F5F3EF;
+  --tp-dark-shadow-sm: 0 1px 3px #00000059;
+  --tp-dark-shadow-lg: 0 8px 25px #00000073;
+}

@@ -4,14 +4,14 @@
 
 **Source authority:** the 2024 Toast Brand Style Guide authored by Abigail Rappaport (`Toast_BrandStyleGuide.pdf`, created 2024-05-14). Values transcribed verbatim from that guide are marked **canonical**. Values observed only on the live marketing site or portal are marked **observed (live drift)** and noted as reconciliation targets, not as values to inherit.
 
-**Last updated:** 2026-11-21 (§4.3 Stacking).
+**Last updated:** 2026-12-14 (Zach's brand decisions 1-11, approved on the decisions page: dark palette §2.6, chart set §2.7, overlay §2.8, Poppins 800 on buttons §3.1, monospace §3.5, shadows §4.2, header CTA §1.2, website rulings §2.5/§3.3, token file §8).
 
 ---
 
 ## 1. Brand Identity Rules (hard rules — apply everywhere)
 
 1. **Wordmark is always the cursive "Toast."** Never set as plain lowercase type. Never substitute a monogram. Never letter-space, outline, drop-shadow, or recolor outside the approved color set in §3.
-2. **Primary orange (`#D35431`) is for primary CTAs only.** Not for body text, headings, surfaces, decorative panels, or chart axes. A "primary CTA" is the single highest-emphasis action on a view (book a call, submit a quote, sign a document). Secondary actions take amethyst per §6.2.
+2. **Primary orange (`#D35431`) is for primary CTAs only.** Not for body text, headings, surfaces, decorative panels, or chart axes. A "primary CTA" is the single highest-emphasis action on a view (book a call, submit a quote, sign a document). Secondary actions take amethyst per §6.2. **Site chrome (Zach 2026-12-14):** the sticky header's "Book a call" button on toastweddings.com is site chrome, not part of the page body, so a page body may still have its own one orange primary action. Orange is never a background (bands, panels, chips, tags): a band that needs a call to action is Pastel Violet with a standard orange button.
 3. **Amethyst (`#76708E`) is for the wordmark and for text links.** Both must remain amethyst on every surface; do not recolor the wordmark or links to fit a section background. Secondary CTAs may also use amethyst.
 4. **Surfaces are warm.** Use the warm beige white (`#F5F3EF`) and pastel violet (`#E6E1E7`) for off-white sections. Cool greys (`#F5F5F5`, `#FAFAFA`, `#F0F0F0`) are NOT Toast surfaces — any cool-grey background on a Toast surface is drift from a non-canonical source and must reconcile back to a warm equivalent.
 5. **No em dashes or en dashes in customer-facing copy.** Em dashes (`—`), en dashes (`–`), and Unicode math glyphs are ASCII-substituted (commas, periods, parentheses) before any external send. Hyphens for compound words are allowed. This rule applies to subject lines, email body, SMS, quote prose, review responses, social captions, and any text a client may see.
@@ -76,17 +76,58 @@ These values appear on the live marketing site or portal but are NOT canonical. 
 
 | Drifted value | Canonical replacement | Where the drift exists | Notes |
 |---|---|---|---|
-| `#D25431` | `#D35431` (`--brand-primary`) | toast-portal `styles.css` (6 uses) | One-digit R-channel rounding drift. Visually identical; reconcile to canonical. |
+| `#D25431` | `#D35431` (`--brand-primary`) | toast-portal `styles.css` (6 uses); toastweddings.com home "Get the most out of your wedding day" band, used as a background (Zach 2026-12-14: band becomes Pastel Violet with an orange button) | One-digit R-channel rounding drift. Visually identical; reconcile to canonical. |
 | `#D97A4F` | (delete) | toast-portal `styles.css` (4 uses) | Portal-only "lighter orange" invention. Not in brand guide, not on marketing site. Eliminate. |
 | `#FEF0E8` | retain as `--brand-primary-soft` | toast-portal | Approved as a derived state value per §2.2; not a new brand color. |
 | `#382E3B` | `#231D1F` (`--text-primary`) | toastweddings.com headings + toast-portal | Both surfaces drift from canonical Black. Reconcile. |
 | `#000000` for body text | `#231D1F` (`--text-primary`) | toastweddings.com body inherited | Pure black is not in the palette. Reconcile. |
 | Cool greys `#F5F5F5`, `#F7F7F7`, `#FAFAFA`, `#F9F8FA`, `#F0EDF1` | `#F5F3EF` (`--surface-warm-white`) | toast-portal `styles.css` (multiple uses) | Portal trends cool; brand is warm. Reconcile per §1.4. |
-| `#ECE1DD` (peach-pink) | (no canonical equivalent) | toastweddings.com home page accent panel | Marketing-site addition. Not in brand guide. Either retire from marketing or escalate for brand-guide ratification before reuse. |
-| `#8168AA`, `#00A4BD` | (delete) | toastweddings.com /pricing | HubSpot pricing-module defaults. Off-brand. Re-theme or remove. |
+| `#ECE1DD` (peach-pink) | `#E6E1E7` (`--surface-accent`) | toastweddings.com home page panels (Photography section, slider) | **Retired (Zach 2026-12-14).** Not a brand color; never reuse. |
+| `#666666`, `#444444`, `#999999`, `#222222` | `#555555` / `#888888` / `#231D1F` (§2.4, §2.1) | toastweddings.com header side menu, footer menu, blog dates and titles (parent theme settings) | Found 2026-12-09 audit. Override in the child theme's `child.css`. |
+| `#EEEEEE`, `#CCCCCC`, `#D9D9D9` (cool greys) | `#E6E1E7` (chips, dots) / `#E5E5E5` (rules, tracks) | toastweddings.com blog tag chips, slider dots, hr, form progress track | §1.4. |
+| `#FF0000` | `#DC2626` (`--status-danger`) | toastweddings.com blog embedded form required mark | |
+| Orange (`#D35431`) blog tag chips and city-page card labels | Pastel Violet chip with amethyst text; `#555555` label text | toastweddings.com blog posts; city pages (`city-market.module`) | §1.2: orange is for the primary action only. |
 | `#F5F8FA` / `#253342` / `#4D4D4D` / `#212D3A` | brand-themed form fields per `tokens/brand-tokens.css` | toastweddings.com /contact form | HubSpot stock form-widget defaults that bypass the site theme. Apply brand theme to the form. |
 
 ---
+
+### 2.6 Dark theme (Zach 2026-12-14, decision 1)
+
+The Toast Console's dark palette is the brand dark palette. Any Toast surface with a dark mode uses these values. Same roles as light: orange only on the one primary action, amethyst family for links and accents, warm near-black ground.
+
+| Role | Hex | Role | Hex |
+|---|---|---|---|
+| Background | `#1B1618` | Text | `#F5F3EF` |
+| Surface (cards) | `#231D1F` | Secondary text | `#DDD7DA` |
+| Raised surface | `#2C2528` | Muted text | `#B4ACB2` |
+| Border | `#3D3538` | Strong border | `#524950` |
+| Accent / links | `#ABA4C4` | Accent strong | `#C9C3DC` |
+| Accent soft surface | `#3A3342` | Accent fill (buttons) | `#76708E`, hover `#63547C` |
+| Primary CTA | `#D35431`, hover `#E0683F` | Disabled | `#524950` |
+| Danger | `#F38B85` | Warning | `#E3A866` |
+| Success | `#7CC48A` | Info | `#8FB0DA` |
+
+Soft status fills in dark are the status color at about 12% opacity over the surface, not the light-mode soft colors. Shadows in dark: `0 1px 3px #00000059` and `0 8px 25px #00000073`.
+
+**Dark status text variants, also ratified:** `#C0362C` (danger), `#4B7A52` (success), `#B07817` (warning). They are in use on Console pages' dark mode today and must not be "corrected" to the §2.3 light values.
+
+### 2.7 Chart categorical colors (Zach 2026-12-14, decision 5)
+
+Charts that tell categories apart (for example the five review sites) use brand colors in this order, never the status colors (they read as good and bad) and never a third party's logo color:
+
+| Order | Hex | Name |
+|---|---|---|
+| 1 | `#76708E` | Amethyst |
+| 2 | `#231D1F` | Black |
+| 3 | `#C0BBE0` | Delilac |
+| 4 | `#63547C` | Amethyst dark |
+| 5 | `#E6E1E7` | Pastel Violet, with a 1px `#C7C7C7` outline |
+
+Every series also carries a text label. Orange is not a chart color (§1.2). Contrast check before first use on a dark ground: on `#1B1618`, swap 2 for `#F5F3EF`.
+
+### 2.8 Overlay (Zach 2026-12-14, decision 6c)
+
+Modal and pop-up backdrops use one value: `--overlay: rgba(35, 29, 31, 0.5)` (Black at 50%).
 
 ## 3. Typography
 
@@ -95,7 +136,7 @@ These values appear on the live marketing site or portal but are NOT canonical. 
 | Role | Family | Weight | Source |
 |---|---|---|---|
 | Display / headings | **Fraunces** | 300 (Light) | Google Fonts |
-| Body / UI | **Poppins** | 400 (Regular); 500-700 allowed for emphasis | Google Fonts |
+| Body / UI | **Poppins** | 400 (Regular); 500-700 allowed for emphasis; **800 on primary button labels only** (Zach 2026-12-14) | Google Fonts |
 
 Both fonts are Google Fonts; load via `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300&family=Poppins:wght@400;500;600;700&display=swap">` or equivalent CSS `@font-face` loading.
 
@@ -109,14 +150,14 @@ Both fonts are Google Fonts; load via `<link rel="stylesheet" href="https://font
 | h2 (section) | Fraunces | 50-82 | 300 | Letter-spacing `normal`. |
 | h3 (sub) | Fraunces | 30-36 | 300-400 | |
 | Body | Poppins | 16-18 | 400 | Line-height 1.5 (~27px on 18px). Color: `--text-primary` for emphasis, `--text-secondary` for paragraph copy. |
-| UI / button text | Poppins | 13-16 | 600-800 | Letter-spacing `1px` on primary CTA. |
+| UI / button text | Poppins | 13-16 | 600-700; 800 on primary CTA labels only | Letter-spacing `1px` on primary CTA. Headings, numbers and other UI text never use 800. |
 | Small / caption | Poppins | 12-14 | 400-600 | |
 
 ### 3.3 Known drift on derivative surfaces
 
 | Surface | Renders body as | Canonical | Status |
 |---|---|---|---|
-| toastweddings.com | DM Sans (weights 400, 600, 700, 800) | Poppins | Drift. Both the marketing site and the portal ship DM Sans for body. This brand canonical reasserts Poppins. Derivatives reconcile by adding Poppins `@font-face` loading at the HubSpot CMS host page; the portal then inherits. |
+| toastweddings.com | DM Sans (weights 400, 600, 700, 800) | Poppins | Drift. Both the marketing site and the portal ship DM Sans for body. This brand canonical reasserts Poppins. **Zach 2026-12-14: convert the website body, menus and footer to Poppins** (no DM Sans exception). Done in the child theme's `child.css`. |
 | toast-portal | DM Sans (inherited from host) | Poppins | Same drift as above. |
 
 The drift is documented here so it stays visible. Surfaces are expected to converge on Poppins as they migrate.
@@ -130,6 +171,18 @@ font-family: "Poppins", system-ui, -apple-system, "Segoe UI",
 ```
 
 Lexend Deca, Times, and DM Sans are NOT canonical fallbacks. Do not list them.
+
+---
+
+### 3.5 Monospace (Zach 2026-12-14)
+
+No brand monospace font. IDs, codes and figures in tables in internal tools use the system stack, with no web font to load:
+
+```css
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+```
+
+Labels, headings and body text never use it.
 
 ---
 
@@ -176,7 +229,7 @@ Recommended scale:
 --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.1);
 ```
 
-**Status:** not in the brand guide. Recommended, operator-flagged as a canonicalization gap.
+**Status:** canonical (Zach 2026-12-14, decision 6c). Every surface uses these three sizes and no others. Modal and pop-up backdrops use `--overlay` (§2.8).
 
 ### 4.3 Stacking (Zach 2026-11-21)
 
@@ -332,7 +385,8 @@ Both are reasserted here for surfaces that produce typography but do not consume
 
 ## 8. Reference Files
 
-- `tokens/brand-tokens.css` — the design-token CSS that codifies §2 colors and §3 typography for direct CSS consumption. Includes derived state values (hover, active, soft) and semantic status tokens.
+- `tokens/tokens.css` — **the clean token file (Zach 2026-12-14, decision 4)**: only the brand variables (§2-§4, dark §2.6, chart §2.7, overlay §2.8), no component rules. New consumers read this file. The variable names match `brand-tokens.css`'s `:root` block, so moving a consumer over is a path change.
+- `tokens/brand-tokens.css` — the older toast-portal stylesheet whose first `:root` block holds the tokens (vendored byte-for-byte by toast-ai-ops `src/brand/brand-tokens.css`). Kept until every consumer reads `tokens/tokens.css`; its `:root` values must stay equal to `tokens/tokens.css`. The design-token CSS that codifies §2 colors and §3 typography for direct CSS consumption. Includes derived state values (hover, active, soft) and semantic status tokens.
 - `reference/brand-reference.md` — extracted documentation of the live marketing site (what actually ships on toastweddings.com today). Descriptive, not prescriptive. Useful as a reality check against this DESIGN.md spec.
 - `reference/brand-guide-cross-check.md` — cross-check between the 2024 canonical brand guide PDF and the live marketing site / portal. Documents every drift that motivated §2.5 and §3.3 above.
 - `reference/logo-inventory.md` — historical inventory of every Toast logo file in Drive. Descriptive, not prescriptive. The four approved logos in §5.1 are the prescription.
@@ -345,9 +399,9 @@ These are values that the current Toast brand canonical does not yet specify. Th
 
 1. **Numeric spacing scale (§4).** The 2024 brand guide is silent. The live marketing site does not declare a unified scale. A recommended scale is included in §4 but is not canonical until ratified.
 2. **Border-radius scale (§4.1).** Same gap as spacing. A recommendation is included but not canonical.
-3. **Shadow elevation scale (§4.2).** Same gap. Recommendation included but not canonical.
+3. **Shadow elevation scale (§4.2).** Resolved 2026-12-14: ratified (Zach, decision 6c).
 4. **Heading scale (§3.2) numeric tokens.** Observed values from the marketing site are listed as ranges; a definitive token set (e.g., `--font-size-h1 = 96px`) is not specified.
-5. **`#ECE1DD` peach-pink accent panel.** Appears on the marketing-site homepage. Not in the 2024 brand guide. Status undecided: either ratify into the named palette as an additional brand color, or retire from the marketing site at next migration.
+5. **`#ECE1DD` peach-pink accent panel.** Resolved 2026-12-14: retired (Zach, decision 8); replaced by Pastel Violet `#E6E1E7`.
 6. **Source design files for the May 2024 wordmark set.** No `.ai` / `.fig` / `.sketch` masters in Drive (per §5.4). Editing at the SVG level is the only available path. Action item: retrieve source files from the original contractor or accept the SVG-level edit path going forward.
 7. **Voice file location.** Verbal-identity rules live in a separate repository (Toast AI agent stack, `company/skills/brand-voice.md`). Whether to mirror them into this repo for self-contained brand consumption is an open decision.
 
