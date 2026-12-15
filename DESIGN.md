@@ -138,7 +138,7 @@ Modal and pop-up backdrops use one value: `--overlay: rgba(35, 29, 31, 0.5)` (Bl
 | Display / headings | **Fraunces** | 300 (Light) | Google Fonts |
 | Body / UI | **Poppins** | 400 (Regular); 500-700 allowed for emphasis; **800 on primary button labels only** (Zach 2026-12-14) | Google Fonts |
 
-Both fonts are Google Fonts; load via `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300&family=Poppins:wght@400;500;600;700&display=swap">` or equivalent CSS `@font-face` loading.
+Both fonts are Google Fonts; load via `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300&family=Poppins:wght@400;500;600;700;800&display=swap">` or equivalent CSS `@font-face` loading.
 
 **Fraunces weight policy:** weight `300` ("Light") is the canonical display weight per the 2024 brand guide. Any other Fraunces weight (400, 500, 600, 700, 900) is drift and must not ship on a Toast surface.
 
